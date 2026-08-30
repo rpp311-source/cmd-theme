@@ -1,0 +1,124 @@
+ <?php
+ /*
+ Template Name: Результаты поиска
+ */
+ get_header(); ?>
+ 	
+<!-- #Content -->
+<link href="<?php bloginfo('template_url');?>/import/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+<link href="<?php bloginfo('template_url');?>/import/easy.css?v=<?php echo rand(5, 115);?>" rel="stylesheet" type="text/css" />
+ 
+<style>
+
+
+/*# sourceMappingURL=easy-autocomplete.min.css.map */
+</style>
+ 
+<div id="Content">
+	<div class="content_wrapper clearfix">
+
+		<!-- .sections_group -->
+		<div class="sections_group">
+		
+			<div class="entry-content" itemprop="mainContentOfPage">
+			<div class="section_wrapper pad15 mcb-section-inner clearfix">	
+			 		
+			<form method="get" action="/allsearch/">
+			<div class="mysearch">	
+			<div class="mylabel">Поиск</div>
+			<input type="text" name="keyword" id="mysearch" value="<?php echo $_GET['keyword'];?>">
+			<button type="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
+			</div>
+			</form>
+			
+			<div class="myleftcol clearfix">
+				<ul class="anas">
+				
+				 <?php 
+				//назначаем рубрику по умолчанию
+				if($quer->term_id):
+				$def=$quer->term_id;
+				else:
+				$def=$mainId;	
+				endif; 
+				$te = get_term_by('id', $def, 'analyzes');
+				$slug=$te->slug;	 
+			    $args = array(
+				'taxonomy' => 'analyzes',
+				'hide_empty' => true,
+				);
+				$terms = get_terms( $args );
+                 
+                 if($terms):?>
+                 <li class="titleli openmenu"><?php echo $te->name;?></li>
+	                 <?php 
+                 foreach($terms as $term):?>
+                 <li class="term<?php echo $term->term_id;?> <?php if($def==$term->term_id){echo 'activecat';};?>"><a href="<?php echo get_term_link($term);?>"><?php echo $term->name;?></a></li>
+                 
+                 <?php endforeach;
+                 
+                 endif;
+
+				?>
+				</ul>
+				
+			</div>
+			<div class="myrightcol clearfix">	
+				
+				<div class="allanalizes">
+				<?php 
+				
+				
+					
+				query_posts(array('post_type'=>'tests','posts_per_page'=>-1,'s'=>$_GET['keyword']));	
+				if(have_posts()) : while(have_posts()) : the_post(); $postid = get_the_ID(); ?>
+				
+				<div class="analizrow linkline" onclick="location.href='<?php the_permalink();?>'">
+				<div class="art"><a  href="<?php the_permalink(); ?>"><?php echo get_post_meta($post->ID,'art',1);?></a></div>	
+				<div class="analizmain">
+				<b><?php the_title(); ?></b><br>
+				<div class="analizdesc"><?php echo get_post_meta($post->ID,'srok',1);?></div>	
+				 </div><!-- analizmain 	
+				<div class="analizprice"><b><?php myprice($post->ID);?></b> руб.<br>-->
+				<div class="analizprice"><b><?php myprice($post->ID);?></b><br>
+				<div class="showdisc"><span>Скидка</span>
+				<div class="flotext fl<?php echo $post->ID;?>">
+					<button class="closemy" onclick="$('.fl<?php echo $post->ID;?>').css('visibility','hidden');">x</button>
+				<?php include (TEMPLATEPATH . '/import/text.php'); ?>
+					
+				</div></div><!-- showdisc --> до <?php myprice($post->ID,'discount');?> руб.
+				
+				</div>	
+				 	
+				</div><!-- analizrow -->
+				
+				 
+				 
+				
+				<?php endwhile; endif;  ?>
+				</div><!-- allanalizes -->
+			</div><!-- wrap mcb-wrap two-third  column-margin-0px valign-top clearfix-->	
+			</div><!-- section_wrapper mcb-section-inner -->	
+				
+			</div>
+			
+			 
+	
+		</div>
+	 
+	</div>
+</div>
+
+<?php get_footer();?>
+<script src="https://code.jquery.com/jquery-1.11.3.js" type="text/javascript"></script>
+<script>
+$( document ).ready(function() {
+$("body").on('click', ' .openmenu', function() {
+	
+$(this).toggleClass('active');
+$('.anas').toggleClass('active');	
+	
+});  
+
+});
+</script>

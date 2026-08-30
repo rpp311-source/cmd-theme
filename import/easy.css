@@ -1,0 +1,186 @@
+a{color: #007ff6; text-decoration: none}
+
+.myleftcol{width: 20%; float: left; box-sizing: border-box; margin-bottom: 20px; }
+.myrightcol{width: 80%; float: left; padding-left: 10px; box-sizing: border-box; margin-bottom: 20px;}
+
+.pad15 {padding: 0px 24px;}
+
+.rev_slider_wrapper1 {display: none}
+
+.linkline {cursor: pointer !important; }
+.linkline:hover {background: #c0e1ff }
+
+.analizrow {  margin-bottom: 10px;display: flex; align-items: center; justify-content:flex-start; padding: 5px 20px}
+.art{min-width: 100px; font-weight: bold}
+.analizprice {min-width: 180px; padding: 0px 10px; border-left: 1px solid #ccc;  margin-left: auto; text-align: center; }
+.myorder {padding: 10px; border: 1px solid #ccc; font-weight: bold; background: none; border-radius: 5px; margin-left: auto; color: #333}
+.analizorder{margin-left: 30px;}
+.allanalizes {border: 1px solid #ccc; border-radius: 10px; padding: 20px 0px;}
+.analizdesc {font-size: 14px; line-height: 18px;}
+.showdisc {text-decoration: none; position: relative; color: #007ff6; display: inline-block;  }
+.showdisc span {border-bottom: 1px dotted #007ff6}
+
+.flotext {font-size: 14px; line-height: 18px; background: #007ff6; padding: 20px; border-radius: 10px; width: 200px; position: absolute; left: -240px; top: -100px; z-index: 2; -webkit-transition: all 0.2s; transition: all 0.2s; color: #fff; opacity: 0; visibility: hidden; height: 0px;  padding-top: 40px; }
+
+.showdisc:hover .flotext{  visibility: visible; opacity: 1; height: auto;}
+.anas {display: block; padding: 0px; margin: 0px; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fff; -webkit-transition: all 0.4s; transition: all 0.4s; }
+.anas li {display: block; padding: 8px 15px; box-sizing: border-box ; margin-bottom:5px;}
+.anas li a {color: #333; text-decoration: none; }
+.anas li a:hover {text-decoration: underline}
+
+.titleli {background:#007ff6; color: #fff; font-weight: bold; font-size: 14px; height: 40px; position: relative; border-radius: 6px; }
+.titleli:after {content: "\f0da"; color: #fff;position: absolute; width: 12px; height: 12px; top: 50%;margin-top: -6px; right: 10px; font-family: FontAwesome; display: flex; align-items: center; justify-content: center;}
+.anas .activecat {display: none}
+.anas .activecat a {color: #007ff6; font-weight: bold}
+.mysearch {height: 70px;background:#007ff6; display: flex; align-items: center; justify-content: flex-start; padding: 14px 7px; margin-bottom: 14px;}
+.mysearch .mylabel {color: #fff; margin-right: 20px; }
+.mysearch button {margin-left: auto; height: 38px; font-size: 20px; border: none !important; background: none; margin: 0px; padding: 0px; min-width: 40px; box-shadow: none}
+.mysearch input {height: 38px; display: block; width: 100%; background: #fff ; border: none !important; padding: 0px 20px; outline: none}
+
+.easy-autocomplete {width: 100% !important; position: relative};
+#eac-container-mysearch {position: absolute; top: 40px; background: #fff}
+
+.flotext .closemy {
+    color: #333;
+    right: 10px;
+    top: 10px;
+    position: absolute;
+    background: #fff;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    padding: 0px;
+    font-size: 14px; line-height: 20px;
+}
+
+
+.myrow {display: flex; align-items: flex-start; justify-content: flex-start; margin-bottom: 20px;}
+.myrowleft {min-width: 235px; max-width: 235px; border-right: 1px solid #ccc; padding: 10px 0px 20px 0px; font-weight: bold}
+.myrowright {padding: 10px 20px 20px 20px}
+.mydesc {font-size: 14px; line-height: 24px; padding: 10px 0px 30px 0px; margin-bottom: 20px;}
+
+
+.mytitle {font-size: 20px; line-height: 24px; }
+.blue {font-size: 22px; font-weight: bold; color: #007ff6}
+.rowborder {border-bottom: 1px solid #ccc; margin-bottom: 20px; padding-bottom: 20px;}
+
+.allanalizsingle {padding: 0px 30px; }
+
+.myrows{display: flex; align-items: center; justify-content: flex-start; margin-bottom: 20px; padding-bottom: 20px; padding-top: 10px; border-bottom: 1px solid #ccc}
+a.back {margin-left: auto}
+
+@media (min-width:992px) and (max-width:1200px) {}
+
+
+
+
+@media (max-width:768px) {
+	
+.myleftcol{width: 100%; float: left; box-sizing: border-box;  margin-bottom: 20px;}
+.myrightcol{width: 100%; float: left; padding-left:0px; box-sizing: border-box}
+	
+.anas{overflow: hidden; height: 38px;}	
+.anas.active {overflow: auto; height: auto}	
+
+.titleli.active:after{transform: rotate(90deg)}
+
+#Subheader .title {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 56px;
+    color: #007ff6 !important;
+} 
+.myrows{display: block}
+	
+}
+
+
+
+@media(max-width:767px) {
+.section_wrapper, .container, .four.columns .widget-area {
+    max-width: 700px!important;
+    padding-left: 15px!important;
+    padding-right: 15px!important;
+}	
+.analizrow {
+    margin-bottom: 20px;
+    display: block;
+    align-items: center;
+    justify-content: flex-start;
+    border-bottom: 1px dashed #ccc;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+.art{margin-bottom: 10px; text-align: center}
+
+.analizprice {
+    min-width: 180px;
+    padding: 0px 0px;
+    border-left: 0px solid #ccc;
+    margin-left: auto;
+    text-align: center;
+}	
+
+.analizmain {margin-bottom: 10px; text-align: center}
+.analizdesc {text-align: center}
+.mylabel {display: none}	
+.mysearch button { min-width: 30px; height: 30px}
+.mysearch{padding: 0px 0px 0px 20px; height: 50px;}
+.mysearch input {height: 30px;}
+
+#Subheader .title {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 36px;
+    color: #007ff6 !important;
+} 
+
+.allanalizsingle {
+    padding: 0px 10px;
+}
+
+.myrow {
+    display: block;
+     
+    margin-bottom: 20px;
+}
+
+.myrowright {
+    padding: 0px 0px 20px 0px;
+}
+
+.myrowleft {
+    min-width: 235px;
+    max-width: 100%;
+    border-right: 0px solid #ccc;
+    padding: 0px 0px 20px 0px;
+    font-weight: bold;
+}
+
+
+.flotext {
+    font-size: 14px;
+    line-height: 18px;
+    background: #007ff6;
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+    position: fixed;
+    left: 45%;
+    margin-left: -100px;
+    right: 0px;
+    top: 50px;
+    
+}
+
+#Wrapper {
+    max-width: 90%;
+    max-width: calc(100% - 30px);
+}
+
+
+
+
+
+
+}

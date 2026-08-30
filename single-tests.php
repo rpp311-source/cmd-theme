@@ -1,0 +1,1 @@
+<?php include (TEMPLATEPATH . '/import/testsinglebody.php'); ?>

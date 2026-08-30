@@ -1,0 +1,12 @@
+<meta charset="utf-8" /><?php require_once( $_SERVER['DOCUMENT_ROOT'] . '/wp-load.php' );
+require_once( $_SERVER['DOCUMENT_ROOT'] . '/PHPExcel/Classes/PHPExcel.php');
+$tmpfname = ($_SERVER['DOCUMENT_ROOT'] .'/wp-content/themes/betheme/import/analizy.xls');
+$excelReader = PHPExcel_IOFactory::createReaderForFile($tmpfname);
+print_r($excelReader);
+echo'<hr>';
+$excelObj = $excelReader->load($tmpfname);
+    $worksheet = $excelObj->getSheet(0);
+    $lastRow = $worksheet->getHighestRow();
+    $excel_arr = $worksheet->toArray(null,true,true,true);
+    print_r($excel_arr);
+    echo'<hr>';
