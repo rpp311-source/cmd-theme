@@ -28,18 +28,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;b
 #Footer{background:#10213a;color:#c6d2df;padding-top:42px}#Footer h4,#Footer h5,#Footer a{color:#fff}#Footer a:hover{color:#6fd1ff}
 .cmd-readable-card{background:var(--cmd-surface);border:1px solid var(--cmd-line);border-radius:var(--cmd-radius);padding:28px;transition:transform .2s ease,box-shadow .2s ease}.cmd-readable-card:hover{transform:translateY(-3px);box-shadow:var(--cmd-shadow)}
 
-/* Regional homepages: pages 304 (Kirzhach) and 384 (Aleksandrov).
- * Visual Composer is the editing surface. Betheme maps its own shortcodes into VC,
- * so both standard VC wrappers and the rendered shortcode classes are styled here. */
+/* Regional homepages: pages 304 (Kirzhach) and 384 (Aleksandrov). */
 .cmd-regional-home{padding-top:0!important;overflow:hidden}
 .cmd-regional-home>.content_wrapper{max-width:none!important;margin:0!important}
 .cmd-regional-home .sections_group{width:100%!important;float:none!important}
+.cmd-regional-home h1,.cmd-regional-home h2,.cmd-regional-home h3{max-width:900px}
+.cmd-regional-home h2{margin-bottom:28px}
 
-/* Visual Composer rows */
+/* Visual Composer wrappers */
 .cmd-regional-home .vc_row{margin-left:0;margin-right:0;padding-top:72px;padding-bottom:72px}
 .cmd-regional-home .vc_row>.wpb_column>.vc_column-inner{padding-left:20px;padding-right:20px}
 .cmd-regional-home .vc_row>.wpb_column>.vc_column-inner>.wpb_wrapper{max-width:1180px;margin-left:auto;margin-right:auto}
-.cmd-regional-home .vc_row:nth-of-type(even){background:var(--cmd-surface)}
 .cmd-regional-home .wpb_column{margin-bottom:24px}
 .cmd-regional-home .wpb_text_column>div>p{max-width:760px}
 .cmd-regional-home .wpb_single_image .vc_single_image-wrapper{box-shadow:var(--cmd-shadow)}
@@ -47,13 +46,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;b
 .cmd-regional-home .vc_btn3{background:var(--cmd-blue)!important;border-color:var(--cmd-blue)!important;color:#fff!important}
 .cmd-regional-home .vc_btn3:hover{background:var(--cmd-blue-dark)!important;border-color:var(--cmd-blue-dark)!important;color:#fff!important}
 
-/* Betheme shortcodes exposed inside Visual Composer */
+/* Theme elements rendered from page-builder shortcodes */
 .cmd-regional-home .entry-content>.section{padding-top:72px;padding-bottom:72px}
-.cmd-regional-home .entry-content>.section:nth-of-type(even){background:var(--cmd-surface)}
 .cmd-regional-home .section_wrapper{max-width:1180px!important}
 .cmd-regional-home .column{margin-bottom:24px}
-.cmd-regional-home h1,.cmd-regional-home h2,.cmd-regional-home h3{max-width:900px}
-.cmd-regional-home h2{margin-bottom:28px}
 .cmd-regional-home .column_attr>p,.cmd-regional-home .column_visual>p{max-width:760px}
 .cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item,.cmd-regional-home .infobox,.cmd-regional-home .call_to_action{background:#fff;border:1px solid var(--cmd-line);border-radius:20px;box-shadow:0 8px 30px rgba(20,52,78,.06)}
 .cmd-regional-home .icon_box,.cmd-regional-home .feature_box{height:100%;box-sizing:border-box}
@@ -66,13 +62,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;b
 .cmd-regional-home .button,.cmd-regional-home a.button{background:var(--cmd-blue)!important;color:#fff!important;border:0!important}
 .cmd-regional-home .button:hover,.cmd-regional-home a.button:hover{background:var(--cmd-blue-dark)!important;color:#fff!important}
 
-/* Hero: works with either first VC row or first Betheme-rendered section */
-.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{background:linear-gradient(135deg,#f2faff 0%,#fff 60%);padding-top:72px;padding-bottom:72px}
-.cmd-regional-home .vc_row:first-child h1,.cmd-regional-home .vc_row:first-child h2,.cmd-regional-home .entry-content>.section:first-child h1,.cmd-regional-home .entry-content>.section:first-child h2{font-size:clamp(38px,5vw,62px);max-width:780px;margin-bottom:24px}
-.cmd-regional-home .vc_row:first-child p,.cmd-regional-home .entry-content>.section:first-child p{font-size:19px;max-width:680px;color:#52677e}
-.cmd-regional-home .vc_row:first-child .wpb_single_image .vc_single_image-wrapper,.cmd-regional-home .entry-content>.section:first-child .image_frame{border-radius:28px}
+/* Semantic classes are added by cmd-modern-home.js without changing page data. */
+.cmd-regional-home .cmd-home-intro{background:linear-gradient(135deg,#eff9fe 0%,#fff 62%);padding-top:76px;padding-bottom:76px}
+.cmd-regional-home .cmd-home-intro h1,.cmd-regional-home .cmd-home-intro h2{font-size:clamp(38px,5vw,62px);max-width:800px;margin-bottom:24px;text-wrap:balance}
+.cmd-regional-home .cmd-home-intro h4{font-size:clamp(22px,2.4vw,30px);margin-bottom:14px}
+.cmd-regional-home .cmd-home-intro p{font-size:19px;max-width:720px;color:#52677e}
+
+.cmd-regional-home .trailer_box.cmd-home-card{border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(20,52,78,.11);background:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.cmd-regional-home .trailer_box.cmd-home-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(20,52,78,.15)}
+.cmd-regional-home .trailer_box.cmd-home-card .desc{background:linear-gradient(to top,rgba(8,31,52,.82),rgba(8,31,52,.08));padding:56px 24px 24px}
+.cmd-regional-home .trailer_box.cmd-home-card .desc h2{font-size:24px;line-height:1.2;color:#fff!important;margin:0}
+
+.cmd-regional-home .cmd-home-promos{background:#f3f9fc!important}
+.cmd-regional-home .cmd-home-promos h2{margin-left:auto;margin-right:auto;text-align:center}
+.cmd-regional-home .cmd-home-promos .column_attr,.cmd-regional-home .cmd-home-promos .wpb_wrapper{border-radius:22px}
+.cmd-regional-home .cmd-home-promos .column_attr[style*="background"],.cmd-regional-home .cmd-home-promos .wpb_wrapper[style*="background"]{overflow:hidden;box-shadow:0 12px 34px rgba(20,52,78,.09)}
+.cmd-regional-home .cmd-home-promos .button,.cmd-regional-home .cmd-home-promos .vc_btn3{margin-top:6px}
+
+.cmd-regional-home .cmd-home-benefits{background:#fff!important}
+.cmd-regional-home .cmd-home-benefits h2{margin-left:auto;margin-right:auto;text-align:center}
+.cmd-regional-home .cmd-home-benefits .icon_box{padding:30px 24px;background:#f7fbfd;border-color:#e2edf3;box-shadow:none;transition:transform .2s ease,box-shadow .2s ease}
+.cmd-regional-home .cmd-home-benefits .icon_box:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,52,78,.08)}
+.cmd-regional-home .cmd-home-benefits .icon_box .icon_wrapper{width:66px;height:66px;line-height:66px;margin-bottom:20px;border-radius:18px}
+.cmd-regional-home .cmd-home-benefits .icon_box .desc_wrapper h4{font-size:22px;color:var(--cmd-ink)}
+
+.cmd-regional-home .cmd-home-map{background:#edf7fb!important;padding-bottom:0!important}
+.cmd-regional-home .cmd-home-map h2{margin-left:auto;margin-right:auto;text-align:center}
+.cmd-regional-home .cmd-home-map iframe{display:block;width:100%!important;max-width:1180px;margin:0 auto;border:0!important;border-radius:22px;box-shadow:var(--cmd-shadow);min-height:440px}
+.cmd-regional-home .cmd-home-map .column_visual>div[style*="overflow"],.cmd-regional-home .cmd-home-map .wpb_wrapper>div[style*="overflow"]{max-width:1180px!important;width:100%!important;height:520px!important;margin:0 auto;border-radius:22px;box-shadow:var(--cmd-shadow)}
+
 .cmd-regional-home .section-page-footer{display:none}
 
-@media(max-width:959px){.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section{padding-top:54px;padding-bottom:54px}.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{padding-top:52px;padding-bottom:52px}}
-@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit],.vc_btn3{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section,.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .wpb_column,.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .vc_row:first-child p,.cmd-regional-home .entry-content>.section:first-child p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}}
+@media(max-width:959px){.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section{padding-top:54px;padding-bottom:54px}.cmd-regional-home .cmd-home-intro{padding-top:54px;padding-bottom:54px}}
+@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit],.vc_btn3{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section,.cmd-regional-home .cmd-home-intro{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .wpb_column,.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .cmd-home-intro p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}.cmd-regional-home .trailer_box.cmd-home-card{border-radius:16px}.cmd-regional-home .cmd-home-map iframe{min-height:360px;border-radius:16px}.cmd-regional-home .cmd-home-map .column_visual>div[style*="overflow"],.cmd-regional-home .cmd-home-map .wpb_wrapper>div[style*="overflow"]{height:420px!important;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
