@@ -11,7 +11,7 @@ get_header();
 ?>
 	
 <!-- #Content -->
-<div id="Content">
+<div id="Content"<?php if ( is_page( 304 ) || is_page( 384 ) ) echo ' class="cmd-regional-home"'; ?>>
 	<div class="content_wrapper clearfix">
 
 		<!-- .sections_group -->
