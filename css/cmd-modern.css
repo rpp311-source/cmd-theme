@@ -93,6 +93,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;b
 
 .cmd-regional-home .section-page-footer{display:none}
 
+/* Keep Visual Composer Frontend Editor controls usable above redesign layers. */
+body.vc_editor .cmd-regional-home .vc_controls,body.vc_editor .cmd-regional-home .vc_controls-row,body.vc_editor .cmd-regional-home .vc_controls-column{z-index:1001}
+body.vc_editor .cmd-regional-home .trailer_box.cmd-home-card:hover,body.vc_editor .cmd-regional-home .icon_box:hover{transform:none}
+
 @media(max-width:959px){.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section{padding-top:54px;padding-bottom:54px}.cmd-regional-home .cmd-home-intro{padding-top:54px;padding-bottom:54px}}
 @media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit],.vc_btn3{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section,.cmd-regional-home .cmd-home-intro{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .wpb_column,.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .cmd-home-intro p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}.cmd-regional-home .trailer_box.cmd-home-card{border-radius:16px}.cmd-regional-home .cmd-home-map iframe{min-height:360px;border-radius:16px}.cmd-regional-home .cmd-home-map .column_visual>div[style*="overflow"],.cmd-regional-home .cmd-home-map .wpb_wrapper>div[style*="overflow"]{height:420px!important;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
