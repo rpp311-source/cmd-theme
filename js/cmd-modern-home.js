@@ -20,10 +20,10 @@
 		}
 	}
 
-	function init() {
-		var root = document.querySelector('.cmd-regional-home');
+	function enhance(root) {
 		if (!root) return;
 
+		/* Presentation only: never rewrite builder content or element attributes. */
 		var rows = root.querySelectorAll('.entry-content > .section, .entry-content > .vc_row');
 		if (rows.length) rows[0].classList.add('cmd-home-intro');
 
@@ -38,7 +38,30 @@
 
 		var iframes = root.querySelectorAll('iframe');
 		for (var j = 0; j < iframes.length; j++) {
-			iframes[j].setAttribute('loading', 'lazy');
+			if (!iframes[j].hasAttribute('loading')) {
+				iframes[j].setAttribute('loading', 'lazy');
+			}
+		}
+	}
+
+	function init() {
+		var root = document.querySelector('.cmd-regional-home');
+		if (!root) return;
+		enhance(root);
+
+		/* Visual Composer Frontend Editor can replace row markup dynamically.
+		 * Re-apply only CSS hook classes after such changes; content stays untouched. */
+		if (document.body.classList.contains('vc_editor')) {
+			var scheduled = false;
+			var observer = new MutationObserver(function () {
+				if (scheduled) return;
+				scheduled = true;
+				window.requestAnimationFrame(function () {
+					scheduled = false;
+					enhance(root);
+				});
+			});
+			observer.observe(root, { childList: true, subtree: true });
 		}
 	}
 
