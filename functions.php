@@ -179,3 +179,24 @@ if( ! mfn_opts_get( 'plugin-visual' ) ){
 	}
 }
 include (TEMPLATEPATH . '/import/import.php');
+
+/**
+ * Modern CMD visual layer.
+ *
+ * Pages 304 and 384 remain content-owned by WordPress / Visual Composer.
+ * The redesign intentionally does not replace their builder data or hard-code
+ * page copy in PHP. Theme assets only enhance the rendered front-end markup,
+ * so editors can continue changing rows, text, links and media in the editor.
+ */
+function cmd_enqueue_modern_redesign() {
+	$css_path = get_template_directory() . '/css/cmd-modern.css';
+	$css_version = file_exists( $css_path ) ? filemtime( $css_path ) : THEME_VERSION;
+	wp_enqueue_style( 'cmd-modern-redesign', get_template_directory_uri() . '/css/cmd-modern.css', array(), $css_version );
+
+	if ( is_page( array( 304, 384 ) ) ) {
+		$js_path = get_template_directory() . '/js/cmd-modern-home.js';
+		$js_version = file_exists( $js_path ) ? filemtime( $js_path ) : THEME_VERSION;
+		wp_enqueue_script( 'cmd-modern-home', get_template_directory_uri() . '/js/cmd-modern-home.js', array(), $js_version, true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'cmd_enqueue_modern_redesign', 99 );
