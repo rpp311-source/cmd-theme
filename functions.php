@@ -179,3 +179,14 @@ if( ! mfn_opts_get( 'plugin-visual' ) ){
 	}
 }
 include (TEMPLATEPATH . '/import/import.php');
+
+/**
+ * Modern CMD visual layer.
+ * Kept in a separate stylesheet so the redesign can be reviewed or reverted safely.
+ */
+function cmd_enqueue_modern_redesign() {
+	$path = get_template_directory() . '/css/cmd-modern.css';
+	$version = file_exists( $path ) ? filemtime( $path ) : THEME_VERSION;
+	wp_enqueue_style( 'cmd-modern-redesign', get_template_directory_uri() . '/css/cmd-modern.css', array(), $version );
+}
+add_action( 'wp_enqueue_scripts', 'cmd_enqueue_modern_redesign', 99 );
