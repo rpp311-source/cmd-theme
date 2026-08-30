@@ -182,7 +182,11 @@ include (TEMPLATEPATH . '/import/import.php');
 
 /**
  * Modern CMD visual layer.
- * Kept in separate assets so the redesign can be reviewed or reverted safely.
+ *
+ * Pages 304 and 384 remain content-owned by WordPress / Visual Composer.
+ * The redesign intentionally does not replace their builder data or hard-code
+ * page copy in PHP. Theme assets only enhance the rendered front-end markup,
+ * so editors can continue changing rows, text, links and media in the editor.
  */
 function cmd_enqueue_modern_redesign() {
 	$css_path = get_template_directory() . '/css/cmd-modern.css';
