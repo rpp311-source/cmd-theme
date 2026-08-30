@@ -27,5 +27,34 @@ input[type=text],input[type=email],input[type=tel],input[type=password],textarea
 input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;box-shadow:0 0 0 3px rgba(20,159,224,.12)!important;outline:0}
 #Footer{background:#10213a;color:#c6d2df;padding-top:42px}#Footer h4,#Footer h5,#Footer a{color:#fff}#Footer a:hover{color:#6fd1ff}
 .cmd-readable-card{background:var(--cmd-surface);border:1px solid var(--cmd-line);border-radius:var(--cmd-radius);padding:28px;transition:transform .2s ease,box-shadow .2s ease}.cmd-readable-card:hover{transform:translateY(-3px);box-shadow:var(--cmd-shadow)}
-@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit]{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}}
+
+/* Regional homepages: Kirzhach #304 and Aleksandrov #384 */
+.cmd-regional-home{padding-top:0!important;overflow:hidden}
+.cmd-regional-home>.content_wrapper{max-width:none!important;margin:0!important}
+.cmd-regional-home .sections_group{width:100%!important;float:none!important}
+.cmd-regional-home .entry-content>.section{padding-top:76px;padding-bottom:76px}
+.cmd-regional-home .entry-content>.section:nth-of-type(even){background:var(--cmd-surface)}
+.cmd-regional-home .section_wrapper{max-width:1180px!important}
+.cmd-regional-home .column{margin-bottom:24px}
+.cmd-regional-home h1,.cmd-regional-home h2,.cmd-regional-home h3{max-width:900px}
+.cmd-regional-home h2{margin-bottom:28px}
+.cmd-regional-home .column_attr>p,.cmd-regional-home .column_visual>p{max-width:760px}
+.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item,.cmd-regional-home .infobox,.cmd-regional-home .call_to_action{background:#fff;border:1px solid var(--cmd-line);border-radius:20px;box-shadow:0 8px 30px rgba(20,52,78,.06)}
+.cmd-regional-home .icon_box,.cmd-regional-home .feature_box{height:100%;box-sizing:border-box}
+.cmd-regional-home .icon_box .icon_wrapper{background:#eaf7fd;color:var(--cmd-blue);border:0}
+.cmd-regional-home .icon_box .desc_wrapper h4{font-size:21px;margin-bottom:10px}
+.cmd-regional-home .list_item{padding:20px 22px;box-sizing:border-box}
+.cmd-regional-home .list_item .list_left{color:var(--cmd-blue)}
+.cmd-regional-home .image_frame{box-shadow:var(--cmd-shadow)}
+.cmd-regional-home .image_frame .image_wrapper img{width:100%}
+.cmd-regional-home .button,.cmd-regional-home a.button{background:var(--cmd-blue)!important;color:#fff!important;border:0!important}
+.cmd-regional-home .button:hover,.cmd-regional-home a.button:hover{background:var(--cmd-blue-dark)!important;color:#fff!important}
+.cmd-regional-home .section:first-child{background:linear-gradient(135deg,#f2faff 0%,#fff 60%);padding-top:72px;padding-bottom:72px}
+.cmd-regional-home .section:first-child h1,.cmd-regional-home .section:first-child h2{font-size:clamp(38px,5vw,62px);max-width:780px;margin-bottom:24px}
+.cmd-regional-home .section:first-child p{font-size:19px;max-width:680px;color:#52677e}
+.cmd-regional-home .section:first-child .image_frame{border-radius:28px}
+.cmd-regional-home .section-page-footer{display:none}
+
+@media(max-width:959px){.cmd-regional-home .entry-content>.section{padding-top:56px;padding-bottom:56px}.cmd-regional-home .section:first-child{padding-top:52px;padding-bottom:52px}}
+@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit]{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .entry-content>.section,.cmd-regional-home .section:first-child{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .section:first-child p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
