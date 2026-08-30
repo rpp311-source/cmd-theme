@@ -16,23 +16,39 @@ p{margin-bottom:1.25em}a{transition:color .2s ease,background .2s ease,box-shado
 #Subheader ul.breadcrumbs li,#Subheader ul.breadcrumbs li a{color:var(--cmd-muted)}
 #Content{padding-top:56px}
 .entry-content a:not(.button),.the_content_wrapper a:not(.button){text-underline-offset:3px}
-.button,a.button,input[type=submit],input[type=button]{border-radius:12px!important;min-height:46px;padding:0 24px!important;display:inline-flex!important;align-items:center;justify-content:center;font-weight:700;box-shadow:none!important}
-.button:hover,a.button:hover,input[type=submit]:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,159,224,.18)!important}
-.column_column .column_attr,.column_visual,.column_icon_box,.column_info_box{font-size:17px;line-height:1.7}
+.button,a.button,input[type=submit],input[type=button],.vc_btn3{border-radius:12px!important;min-height:46px;padding:0 24px!important;display:inline-flex!important;align-items:center;justify-content:center;font-weight:700;box-shadow:none!important}
+.button:hover,a.button:hover,input[type=submit]:hover,.vc_btn3:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,159,224,.18)!important}
+.column_column .column_attr,.column_visual,.column_icon_box,.column_info_box,.wpb_text_column,.wpb_content_element{font-size:17px;line-height:1.7}
 .icon_box,.feature_box,.pricing-box,.team,.offer_thumb,.blog_wrapper .post-item{border-radius:var(--cmd-radius);overflow:hidden}
 .icon_box,.feature_box{padding:26px;background:var(--cmd-surface)}
-.image_frame{border-radius:18px;overflow:hidden}.image_frame .image_wrapper img{transition:transform .35s ease}.image_frame:hover .image_wrapper img{transform:scale(1.015)}
+.image_frame,.wpb_single_image .vc_single_image-wrapper{border-radius:18px;overflow:hidden}.image_frame .image_wrapper img,.wpb_single_image img{transition:transform .35s ease}.image_frame:hover .image_wrapper img,.wpb_single_image:hover img{transform:scale(1.015)}
 blockquote{border-left:4px solid var(--cmd-blue);background:var(--cmd-surface);padding:22px 26px;border-radius:0 16px 16px 0;color:var(--cmd-ink);font-size:20px}
 input[type=text],input[type=email],input[type=tel],input[type=password],textarea,select{min-height:48px;border:1px solid #ccd9e3!important;border-radius:10px!important;background:#fff!important;font-size:16px!important;padding:10px 14px!important;color:var(--cmd-ink)!important}
 input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;box-shadow:0 0 0 3px rgba(20,159,224,.12)!important;outline:0}
 #Footer{background:#10213a;color:#c6d2df;padding-top:42px}#Footer h4,#Footer h5,#Footer a{color:#fff}#Footer a:hover{color:#6fd1ff}
 .cmd-readable-card{background:var(--cmd-surface);border:1px solid var(--cmd-line);border-radius:var(--cmd-radius);padding:28px;transition:transform .2s ease,box-shadow .2s ease}.cmd-readable-card:hover{transform:translateY(-3px);box-shadow:var(--cmd-shadow)}
 
-/* Regional homepages: Kirzhach #304 and Aleksandrov #384 */
+/* Regional homepages: pages 304 (Kirzhach) and 384 (Aleksandrov).
+ * Visual Composer is the editing surface. Betheme maps its own shortcodes into VC,
+ * so both standard VC wrappers and the rendered shortcode classes are styled here. */
 .cmd-regional-home{padding-top:0!important;overflow:hidden}
 .cmd-regional-home>.content_wrapper{max-width:none!important;margin:0!important}
 .cmd-regional-home .sections_group{width:100%!important;float:none!important}
-.cmd-regional-home .entry-content>.section{padding-top:76px;padding-bottom:76px}
+
+/* Visual Composer rows */
+.cmd-regional-home .vc_row{margin-left:0;margin-right:0;padding-top:72px;padding-bottom:72px}
+.cmd-regional-home .vc_row>.wpb_column>.vc_column-inner{padding-left:20px;padding-right:20px}
+.cmd-regional-home .vc_row>.wpb_column>.vc_column-inner>.wpb_wrapper{max-width:1180px;margin-left:auto;margin-right:auto}
+.cmd-regional-home .vc_row:nth-of-type(even){background:var(--cmd-surface)}
+.cmd-regional-home .wpb_column{margin-bottom:24px}
+.cmd-regional-home .wpb_text_column>div>p{max-width:760px}
+.cmd-regional-home .wpb_single_image .vc_single_image-wrapper{box-shadow:var(--cmd-shadow)}
+.cmd-regional-home .wpb_single_image img{width:100%;height:auto}
+.cmd-regional-home .vc_btn3{background:var(--cmd-blue)!important;border-color:var(--cmd-blue)!important;color:#fff!important}
+.cmd-regional-home .vc_btn3:hover{background:var(--cmd-blue-dark)!important;border-color:var(--cmd-blue-dark)!important;color:#fff!important}
+
+/* Betheme shortcodes exposed inside Visual Composer */
+.cmd-regional-home .entry-content>.section{padding-top:72px;padding-bottom:72px}
 .cmd-regional-home .entry-content>.section:nth-of-type(even){background:var(--cmd-surface)}
 .cmd-regional-home .section_wrapper{max-width:1180px!important}
 .cmd-regional-home .column{margin-bottom:24px}
@@ -49,12 +65,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--cmd-blue)!important;b
 .cmd-regional-home .image_frame .image_wrapper img{width:100%}
 .cmd-regional-home .button,.cmd-regional-home a.button{background:var(--cmd-blue)!important;color:#fff!important;border:0!important}
 .cmd-regional-home .button:hover,.cmd-regional-home a.button:hover{background:var(--cmd-blue-dark)!important;color:#fff!important}
-.cmd-regional-home .section:first-child{background:linear-gradient(135deg,#f2faff 0%,#fff 60%);padding-top:72px;padding-bottom:72px}
-.cmd-regional-home .section:first-child h1,.cmd-regional-home .section:first-child h2{font-size:clamp(38px,5vw,62px);max-width:780px;margin-bottom:24px}
-.cmd-regional-home .section:first-child p{font-size:19px;max-width:680px;color:#52677e}
-.cmd-regional-home .section:first-child .image_frame{border-radius:28px}
+
+/* Hero: works with either first VC row or first Betheme-rendered section */
+.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{background:linear-gradient(135deg,#f2faff 0%,#fff 60%);padding-top:72px;padding-bottom:72px}
+.cmd-regional-home .vc_row:first-child h1,.cmd-regional-home .vc_row:first-child h2,.cmd-regional-home .entry-content>.section:first-child h1,.cmd-regional-home .entry-content>.section:first-child h2{font-size:clamp(38px,5vw,62px);max-width:780px;margin-bottom:24px}
+.cmd-regional-home .vc_row:first-child p,.cmd-regional-home .entry-content>.section:first-child p{font-size:19px;max-width:680px;color:#52677e}
+.cmd-regional-home .vc_row:first-child .wpb_single_image .vc_single_image-wrapper,.cmd-regional-home .entry-content>.section:first-child .image_frame{border-radius:28px}
 .cmd-regional-home .section-page-footer{display:none}
 
-@media(max-width:959px){.cmd-regional-home .entry-content>.section{padding-top:56px;padding-bottom:56px}.cmd-regional-home .section:first-child{padding-top:52px;padding-bottom:52px}}
-@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit]{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .entry-content>.section,.cmd-regional-home .section:first-child{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .section:first-child p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}}
+@media(max-width:959px){.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section{padding-top:54px;padding-bottom:54px}.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{padding-top:52px;padding-bottom:52px}}
+@media(max-width:767px){body{font-size:16px}#Content{padding-top:32px}#Subheader{padding-top:30px!important;padding-bottom:30px!important}.section_wrapper,.container{padding-left:20px!important;padding-right:20px!important}.button,a.button,input[type=submit],.vc_btn3{min-height:50px}.cmd-readable-card{padding:22px;border-radius:16px}.cmd-regional-home{padding-top:0!important}.cmd-regional-home .vc_row,.cmd-regional-home .entry-content>.section,.cmd-regional-home .vc_row:first-child,.cmd-regional-home .entry-content>.section:first-child{padding-top:40px;padding-bottom:40px}.cmd-regional-home .section_wrapper{padding-left:20px!important;padding-right:20px!important}.cmd-regional-home .wpb_column,.cmd-regional-home .column{margin-bottom:18px}.cmd-regional-home .vc_row:first-child p,.cmd-regional-home .entry-content>.section:first-child p{font-size:17px}.cmd-regional-home .icon_box,.cmd-regional-home .feature_box,.cmd-regional-home .list_item{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
